@@ -4,6 +4,10 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Every Monday, so that a new release of a dependency that breaks the package
+  # shows up here before a user runs into it.
+  schedule:
+    - cron: "53 5 * * 1"
 
 jobs:
   tests:
@@ -23,6 +27,27 @@ jobs:
 
       - name: Run tests
         run: uv run --extra dev pytest --cov=betterhtmlchunking --cov-report=term-missing
+
+  lowest-direct:
+    # The lowest release that pyproject.toml allows of each direct dependency, on
+    # the oldest supported Python. The other jobs install newer ones, so a lower
+    # bound that stopped working would go unnoticed.
+    runs-on: ubuntu-latest
+    name: pytest (Python 3.11, lowest direct dependencies)
+    env:
+      UV_RESOLUTION: lowest-direct
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v8.2.0
+        with:
+          # Its own cache, as it installs other versions than the jobs above.
+          cache-suffix: lowest-direct
+          python-version: "3.11"
+
+      - name: Run tests
+        run: uv run --extra dev pytest
 
   build:
     runs-on: ubuntu-latest

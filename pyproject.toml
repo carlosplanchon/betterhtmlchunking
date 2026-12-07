@@ -21,13 +21,13 @@ license-files = ["LICENSE"]
 keywords = ["html", "chunking", "scraping", "dom", "roi", "content extraction", "web-scraping"]
 
 dependencies = [
-  "attrs",
-  "attrs-strict",
-  "lxml",
-  "treelib",
-  "parsel",
-  "parsel_text",
-  "typer",
+  "attrs>=23.2.0",
+  "attrs-strict>=0.0.7",
+  "lxml>=6.1.0",
+  "treelib>=1.2.7",
+  "parsel>=1.8.1",
+  "parsel_text>=2.1.0",
+  "typer>=0.16",
 ]
 
 classifiers = [
