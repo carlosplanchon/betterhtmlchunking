@@ -6,7 +6,7 @@
 [![PyPI version](https://img.shields.io/pypi/v/betterhtmlchunking.svg)](https://pypi.org/project/betterhtmlchunking/)
 [![Python versions](https://img.shields.io/pypi/pyversions/betterhtmlchunking.svg)](https://pypi.org/project/betterhtmlchunking/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/carlosplanchon/betterhtmlchunking)
+[![DeepWiki](https://img.shields.io/badge/Ask-DeepWiki-0394de.svg?labelColor=1e1b1b)](https://deepwiki.com/carlosplanchon/betterhtmlchunking)
 [![Discord](https://img.shields.io/badge/Discord-Join%20server-5865F2?logo=discord&logoColor=white)](https://discord.com/invite/EgXeu9qnrR)
 
 A Python library for intelligently chunking HTML documents into structured, size-limited segments based on DOM tree analysis.
