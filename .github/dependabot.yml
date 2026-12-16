@@ -1,0 +1,16 @@
+# Monthly pull requests that keep the GitHub Actions in .github/workflows up to
+# date, all of them in one pull request. The actions are pinned to commit SHAs
+# with the release in a trailing comment, and Dependabot updates both.
+# New releases wait a week first, since a compromised release is usually caught
+# within days.
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
